@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Owais Khan | Software Engineer & Flutter Developer</title>
+  <meta name="description" content="Portfolio of Owais Khan - Software Engineer, Full Stack Developer & Flutter Developer specializing in high-performance cross-platform mobile apps and scalable web architectures.">
+  <meta name="keywords" content="Owais Khan, Software Engineer, Flutter Developer, Full Stack Developer, Node.js, MongoDB, Dart, Portfolio">
+  <meta name="author" content="Owais Khan">
+
+  <!-- OpenGraph / Social Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.linkedin.com/in/owais-khan-576192264/">
+  <meta property="og:title" content="Owais Khan | Software Engineer & Flutter Developer">
+  <meta property="og:description" content="Software Engineer | Full Stack Developer | Flutter Developer. Explore my apps, web platforms, and IBM certification.">
+  <meta property="og:image" content="assets/profile.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2300f2fe'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' font-size='48' font-weight='900' fill='%23070a12'>OK</text></svg>">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Mesh Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- Toast Notification Popup -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <!-- Brand Logo -->
+      <a href="#home" class="brand-logo" id="brandLogo">
+        <div class="brand-badge">OK</div>
+        <div class="brand-name">Owais<span>.dev</span></div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#certification" class="nav-link">IBM Certification</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Nav Action Button & Hamburger -->
+      <div class="nav-actions">
+        <a href="assets/Owais_Khan_Resume.pdf" download="Owais_Khan_Resume.pdf" class="btn btn-glass btn-sm btn-download" id="headerResumeBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Resume
+        </a>
+        <a href="#contact" class="btn btn-primary btn-sm" id="headerHireBtn">Hire Me</a>
+        
+        <!-- Hamburger Menu Button -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Navigation -->
+  <aside class="mobile-nav" id="mobileNav">
+    <div>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px;">
+        <div class="brand-logo">
+          <div class="brand-badge">OK</div>
+          <div class="brand-name">Owais<span>.dev</span></div>
+        </div>
+      </div>
+      <ul class="mobile-nav-links">
+        <li>
+          <a href="#home" class="mobile-nav-link active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            Home
+          </a>
+        </li>
+        <li>
+          <a href="#about" class="mobile-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            About Me
+          </a>
+        </li>
+        <li>
+          <a href="#skills" class="mobile-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            Skills & Tech
+          </a>
+        </li>
+        <li>
+          <a href="#projects" class="mobile-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            Projects
+          </a>
+        </li>
+        <li>
+          <a href="#certification" class="mobile-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+            IBM Certification
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="mobile-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            Contact
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <a href="assets/Owais_Khan_Resume.pdf" download="Owais_Khan_Resume.pdf" class="btn btn-primary" style="width: 100%; margin-bottom: 12px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download Resume
+      </a>
+      <div style="font-size: 0.85rem; color: var(--text-muted); text-align: center;">
+        Phone: 03110345430
+      </div>
+    </div>
+  </aside>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <!-- Left Column: Intro -->
+      <div class="hero-content">
+        <!-- Status Pill -->
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>Available for Full-Time & Contract Roles</span>
+        </div>
+
+        <div class="hero-greeting">Hello, world! I am</div>
+
+        <h1 class="hero-title">
+          Owais <span class="gradient-text">Khan</span>
+        </h1>
+
+        <!-- Typewriter Title -->
+        <div class="hero-typewriter-container">
+          <span>I'm a</span>
+          <span class="typewriter-text" id="typewriter">Software Engineer</span>
+          <span class="typewriter-cursor">|</span>
+        </div>
+
+        <p class="hero-description">
+          Passionate engineer building production-grade cross-platform mobile apps with 
+          <strong style="color: var(--cyan-secondary);">Flutter & Dart</strong>, and robust full stack web architectures with 
+          <strong style="color: var(--violet-primary);">Node.js & MongoDB</strong>. Dedicated to clean architecture, fluid 60fps UI, and scalable engineering.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary" id="heroProjectsBtn">
+            <span>Explore Work</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="#contact" class="btn btn-glass" id="heroContactBtn">
+            <span>Get in Touch</span>
+          </a>
+          <a href="assets/Owais_Khan_Resume.pdf" download="Owais_Khan_Resume.pdf" class="btn btn-glass" id="heroResumeBtn" title="Download Official CV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>CV</span>
+          </a>
+        </div>
+
+        <!-- Social Icons Row -->
+        <div class="hero-socials">
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/owais-khan-576192264/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Owais Khan on LinkedIn" title="LinkedIn Profile">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+          </a>
+
+          <a href="https://github.com/OwaisKhan" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Owais Khan on GitHub" title="GitHub Profile">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+          </a>
+
+          <!-- Email Quick Click -->
+          <a href="mailto:owaisp31@gmail.com" class="social-btn" aria-label="Send Email" title="owaisp31@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+
+          <!-- Phone Quick Click -->
+          <a href="tel:03110345430" class="social-btn" aria-label="Call Owais" title="Call: 03110345430">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Profile Visual Card -->
+      <div class="hero-visual">
+        <div class="photo-card-wrapper">
+          <!-- Ambient Glow Aura -->
+          <div class="photo-glow"></div>
+
+          <!-- Glass Frame with Profile Photo -->
+          <div class="photo-card">
+            <div class="photo-inner">
+              <img src="assets/profile.jpg" alt="Owais Khan - Software Engineer" class="profile-img" id="heroProfileImg">
+            </div>
+          </div>
+
+          <!-- Floating Badges -->
+          <div class="floating-badge badge-flutter">
+            <svg viewBox="0 0 24 24" fill="#02569B">
+              <path d="M14.314 0L2.3 12 6 15.7 21.684 0h-7.37zM6.002 15.702l5.707 5.706L21.686 9.432H14.32L6.002 15.702z"/>
+            </svg>
+            <div>
+              <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Specialist</div>
+              <div>Flutter & Dart</div>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-node">
+            <svg viewBox="0 0 24 24" fill="#68A063">
+              <path d="M12 2L2 7.7v10.6L12 24l10-5.7V7.7L12 2zm0 3.3l7 4v7.4l-7 4-7-4V9.3l7-4z"/>
+            </svg>
+            <div>
+              <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Full Stack</div>
+              <div>Node.js & Mongo</div>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-ibm">
+            <svg viewBox="0 0 24 24" fill="var(--cyan-primary)">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Verified</div>
+              <div>IBM Certified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights / Quick Stats Bar -->
+  <section class="highlights-bar">
+    <div class="container">
+      <div class="highlights-container">
+        <!-- Stat 1 -->
+        <div class="highlight-stat-card reveal-on-scroll">
+          <div class="highlight-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          </div>
+          <div class="highlight-info">
+            <h3>Flutter</h3>
+            <p>Cross-Platform iOS & Android</p>
+          </div>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="highlight-stat-card reveal-on-scroll">
+          <div class="highlight-icon" style="background: rgba(99, 102, 241, 0.1); color: var(--violet-primary);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </div>
+          <div class="highlight-info">
+            <h3>Full Stack</h3>
+            <p>Node.js, Express & MongoDB</p>
+          </div>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="highlight-stat-card reveal-on-scroll">
+          <div class="highlight-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--emerald-primary);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <div class="highlight-info">
+            <h3>IBM Certified</h3>
+            <p>Mobile App Development</p>
+          </div>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="highlight-stat-card reveal-on-scroll">
+          <div class="highlight-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--amber-primary);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
+          <div class="highlight-info">
+            <h3>100%</h3>
+            <p>Responsive & Production Ready</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <div class="section-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          Engineering Philosophy
+        </div>
+        <h2 class="section-title">Bridging High-Performance <span class="gradient-text">Mobile Apps</span> with Scalable Web Systems</h2>
+        <p class="section-subtitle">A glimpse into my background, technical mindset, and commitment to clean code.</p>
+      </div>
+
+      <div class="about-grid">
+        <!-- Left Column: Narrative & Values -->
+        <div class="about-text-column reveal-on-scroll">
+          <p class="about-bio">
+            I am <strong>Owais Khan</strong>, a results-driven <strong>Software Engineer</strong> with a strong focus on building resilient cross-platform mobile applications in <strong>Flutter & Dart</strong>, alongside robust full stack web solutions backed by <strong>Node.js, Express, and MongoDB</strong>.
+          </p>
+          <p class="about-bio">
+            Having earned an official credential in <strong>Mobile App Development from IBM</strong>, I combine deep technical fundamentals with modern development practices—including clean state management (Provider/Bloc), modular architectures, RESTful API design, and asynchronous data pipelines.
+          </p>
+
+          <!-- 4 Value Feature Cards -->
+          <div class="about-cards-grid">
+            <div class="feature-mini-card">
+              <div class="feature-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+              </div>
+              <h4>Mobile First</h4>
+              <p>Crafting silky smooth 60fps Flutter applications with responsive design for iOS and Android.</p>
+            </div>
+
+            <div class="feature-mini-card">
+              <div class="feature-icon-box" style="background: rgba(56, 189, 248, 0.1); color: var(--cyan-secondary);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+              </div>
+              <h4>Full Stack Web</h4>
+              <p>Architecting secure REST APIs, database schemas, and clean frontend user experiences.</p>
+            </div>
+
+            <div class="feature-mini-card">
+              <div class="feature-icon-box" style="background: rgba(16, 185, 129, 0.1); color: var(--emerald-primary);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <h4>Clean Architecture</h4>
+              <p>Maintaining clear separation of concerns, testable codebases, and maintainable structures.</p>
+            </div>
+
+            <div class="feature-mini-card">
+              <div class="feature-icon-box" style="background: rgba(245, 158, 11, 0.1); color: var(--amber-primary);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+              </div>
+              <h4>Fast Turnaround</h4>
+              <p>Agile development, clean Git workflow, rapid prototyping, and bug-free delivery.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Quick Info Specs Card -->
+        <div class="about-specs-card reveal-on-scroll">
+          <h3 class="specs-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            Candidate Overview
+          </h3>
+
+          <div class="specs-list">
+            <div class="spec-item">
+              <span class="spec-label">Full Name</span>
+              <span class="spec-value">Owais Khan</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Primary Roles</span>
+              <span class="spec-value highlight">Software Engineer / Flutter / Full Stack</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Mobile Specialization</span>
+              <span class="spec-value">Flutter & Dart (iOS + Android)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Backend Stacks</span>
+              <span class="spec-value">Node.js, Express, MongoDB, Firebase</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Certification</span>
+              <span class="spec-value highlight">IBM Verified - Mobile Development</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Phone</span>
+              <span class="spec-value">03110345430</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Email</span>
+              <span class="spec-value">owaisp31@gmail.com</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">LinkedIn</span>
+              <span class="spec-value"><a href="https://www.linkedin.com/in/owais-khan-576192264/" target="_blank" style="color: var(--cyan-secondary); text-decoration: underline;">owais-khan-576192264</a></span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Availability</span>
+              <span class="spec-value highlight" style="color: var(--emerald-primary);">Immediate / Open to Offers</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 30px; display: flex; gap: 12px;">
+            <a href="assets/Owais_Khan_Resume.pdf" download="Owais_Khan_Resume.pdf" class="btn btn-primary" style="flex: 1;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download Full Resume
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <div class="section-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          Technical Arsenal
+        </div>
+        <h2 class="section-title">Skills & <span class="gradient-text">Technologies</span></h2>
+        <p class="section-subtitle">Proficient in modern mobile engineering, reactive state management, and full stack web ecosystems.</p>
+      </div>
+
+      <div class="skills-grid">
+        <!-- Card 1: Mobile Development -->
+        <div class="skill-category-card reveal-on-scroll">
+          <div class="category-header">
+            <div class="category-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            </div>
+            <div>
+              <h3 class="category-title">Mobile Engineering</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Cross-Platform iOS & Android</p>
+            </div>
+          </div>
+          <div class="skills-tags-wrap">
+            <span class="skill-chip featured">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.314 0L2.3 12 6 15.7 21.684 0h-7.37zM6.002 15.702l5.707 5.706L21.686 9.432H14.32L6.002 15.702z"/></svg>
+              Flutter
+            </span>
+            <span class="skill-chip featured">
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>
+              Dart
+            </span>
+            <span class="skill-chip">State Management (Provider / Bloc)</span>
+            <span class="skill-chip">Material & Cupertino Design</span>
+            <span class="skill-chip">Offline SQLite Storage</span>
+            <span class="skill-chip">Native Device APIs & Sensors</span>
+            <span class="skill-chip">Cross-Platform Builds</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Full Stack Web Development -->
+        <div class="skill-category-card reveal-on-scroll">
+          <div class="category-header">
+            <div class="category-icon" style="background: rgba(99, 102, 241, 0.1); color: var(--violet-primary);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </div>
+            <div>
+              <h3 class="category-title">Frontend & Web</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Modern, Responsive Interfaces</p>
+            </div>
+          </div>
+          <div class="skills-tags-wrap">
+            <span class="skill-chip featured">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              HTML5
+            </span>
+            <span class="skill-chip featured">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v16H4z"/></svg>
+              CSS3 / Modern Layouts
+            </span>
+            <span class="skill-chip featured">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3z"/></svg>
+              JavaScript (ES6+)
+            </span>
+            <span class="skill-chip">Responsive Web Design</span>
+            <span class="skill-chip">Glassmorphism & CSS Grid</span>
+            <span class="skill-chip">DOM Manipulation</span>
+            <span class="skill-chip">AJAX & Fetch API</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Backend & Databases -->
+        <div class="skill-category-card reveal-on-scroll">
+          <div class="category-header">
+            <div class="category-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--emerald-primary);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+            </div>
+            <div>
+              <h3 class="category-title">Backend & Cloud</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">APIs & Scalable Data Stores</p>
+            </div>
+          </div>
+          <div class="skills-tags-wrap">
+            <span class="skill-chip featured">
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>
+              Node.js
+            </span>
+            <span class="skill-chip featured">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 22h20L12 2z"/></svg>
+              MongoDB
+            </span>
+            <span class="skill-chip featured">
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>
+              Firebase (Auth & Firestore)
+            </span>
+            <span class="skill-chip featured">RESTful APIs</span>
+            <span class="skill-chip">Express.js</span>
+            <span class="skill-chip">JWT Authentication</span>
+            <span class="skill-chip">CRUD Architecture</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Developer Tools & Workflow -->
+        <div class="skill-category-card reveal-on-scroll">
+          <div class="category-header">
+            <div class="category-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--amber-primary);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            </div>
+            <div>
+              <h3 class="category-title">Tools & Environment</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Version Control & Tooling</p>
+            </div>
+          </div>
+          <div class="skills-tags-wrap">
+            <span class="skill-chip featured">
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>
+              Git & GitHub
+            </span>
+            <span class="skill-chip">Android Studio</span>
+            <span class="skill-chip">VS Code</span>
+            <span class="skill-chip">Postman API Testing</span>
+            <span class="skill-chip">npm & Package Management</span>
+            <span class="skill-chip">Chrome DevTools</span>
+          </div>
+        </div>
+
+        <!-- Card 5: Core Engineering Competencies -->
+        <div class="skill-category-card reveal-on-scroll">
+          <div class="category-header">
+            <div class="category-icon" style="background: rgba(56, 189, 248, 0.1); color: var(--cyan-secondary);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </div>
+            <div>
+              <h3 class="category-title">Architecture & Patterns</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Engineering Standards</p>
+            </div>
+          </div>
+          <div class="skills-tags-wrap">
+            <span class="skill-chip">MVC & MVVM Architecture</span>
+            <span class="skill-chip">Object-Oriented Programming (OOP)</span>
+            <span class="skill-chip">Asynchronous Programming</span>
+            <span class="skill-chip">JSON Parsing & Serialization</span>
+            <span class="skill-chip">Error Handling & Logging</span>
+            <span class="skill-chip">Responsive Viewports</span>
+          </div>
+        </div>
+
+        <!-- Card 6: IBM Certified Foundation -->
+        <div class="skill-category-card reveal-on-scroll">
+          <div class="category-header">
+            <div class="category-icon" style="background: rgba(15, 98, 254, 0.15); color: #0f62fe;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <div>
+              <h3 class="category-title">IBM Certified Mastery</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Authorized Competencies</p>
+            </div>
+          </div>
+          <div class="skills-tags-wrap">
+            <span class="skill-chip featured" style="color: #38bdf8;">Mobile Ecosystem Architecture</span>
+            <span class="skill-chip">Cross-Platform Frameworks</span>
+            <span class="skill-chip">Integrated Dev Environments</span>
+            <span class="skill-chip">Emulators & Debugging Tools</span>
+            <span class="skill-chip">Mobile Software Testing</span>
+            <span class="skill-chip">Career Development Planning</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <div class="section-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          Featured Work
+        </div>
+        <h2 class="section-title">Engineered For <span class="gradient-text">Impact & Performance</span></h2>
+        <p class="section-subtitle">A showcase of production-ready mobile applications and full stack web systems.</p>
+      </div>
+
+      <!-- Project Filters -->
+      <div class="project-filters reveal-on-scroll">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="flutter">Flutter / Dart</button>
+        <button class="filter-btn" data-filter="fullstack">Full Stack Web</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid">
+        <!-- Project 1: Sales Management App -->
+        <article class="project-card reveal-on-scroll" data-category="flutter">
+          <div class="project-media">
+            <img src="assets/project_sales.jpg" alt="Sales Management App UI" class="project-thumbnail">
+            <span class="project-badge-tag">Flutter / Dart</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Sales Management App</h3>
+            <p class="project-summary">
+              A comprehensive mobile business suite engineered in Flutter for real-time inventory management, sales tracking, automated invoicing, and business performance metrics.
+            </p>
+            <ul class="project-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span>Interactive revenue charts & daily sales overview</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span>Inventory tracking with low-stock automatic alerts</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span>PDF receipt creation & offline local persistence</span>
+              </li>
+            </ul>
+            <div class="project-tech-stack">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Dart</span>
+              <span class="tech-tag">SQLite</span>
+              <span class="tech-tag">Provider</span>
+              <span class="tech-tag">FL Charts</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn btn-glass btn-project-detail" data-project="sales">
+                <span>View Details</span>
+              </button>
+              <a href="https://github.com/OwaisKhan" target="_blank" rel="noopener noreferrer" class="btn btn-primary" title="GitHub Source Code">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>Code</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Food Delivery App -->
+        <article class="project-card reveal-on-scroll" data-category="flutter">
+          <div class="project-media">
+            <img src="assets/project_food.jpg" alt="Food Delivery App UI" class="project-thumbnail">
+            <span class="project-badge-tag">Flutter / Dart</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Food Delivery App</h3>
+            <p class="project-summary">
+              A high-speed, modern on-demand food ordering mobile app with dynamic menus, live order tracking maps, custom cart state management, and real-time order status updates.
+            </p>
+            <ul class="project-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span>Real-time GPS order delivery simulation & status trail</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span>Dynamic food category filters & search recommendations</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span>Interactive cart, promo discounts & checkout flow</span>
+              </li>
+            </ul>
+            <div class="project-tech-stack">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Dart</span>
+              <span class="tech-tag">REST APIs</span>
+              <span class="tech-tag">Firebase</span>
+              <span class="tech-tag">Google Maps API</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn btn-glass btn-project-detail" data-project="food">
+                <span>View Details</span>
+              </button>
+              <a href="https://github.com/OwaisKhan" target="_blank" rel="noopener noreferrer" class="btn btn-primary" title="GitHub Source Code">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>Code</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Full Stack Web Applications -->
+        <article class="project-card reveal-on-scroll" data-category="fullstack">
+          <div class="project-media">
+            <img src="assets/project_web.jpg" alt="Full Stack Web Applications UI" class="project-thumbnail">
+            <span class="project-badge-tag">Full Stack</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Full Stack Web Applications</h3>
+            <p class="project-summary">
+              Scalable, responsive web platforms built with HTML, CSS, JavaScript, Node.js, and MongoDB. Includes JWT authentication, CRUD management, role-based dashboards, and analytics.
+            </p>
+            <ul class="project-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span>RESTful API endpoints with Express & MongoDB Mongoose</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span>Real-time server metrics, API health & user activity</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span>Fully responsive UI across mobile, tablet, and widescreen</span>
+              </li>
+            </ul>
+            <div class="project-tech-stack">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">MongoDB</span>
+              <span class="tech-tag">Express</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn btn-glass btn-project-detail" data-project="web">
+                <span>View Details</span>
+              </button>
+              <a href="https://github.com/OwaisKhan" target="_blank" rel="noopener noreferrer" class="btn btn-primary" title="GitHub Source Code">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>Code</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- IBM Certification Section -->
+  <section class="certification" id="certification">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <div class="section-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+          Industry Credential
+        </div>
+        <h2 class="section-title">Verified <span class="gradient-text">IBM Certification</span></h2>
+        <p class="section-subtitle">Demonstrated competency in professional mobile engineering and software architectures.</p>
+      </div>
+
+      <div class="cert-grid">
+        <!-- Main IBM Featured Card -->
+        <div class="ibm-cert-card reveal-on-scroll">
+          <div class="cert-top-badge">
+            <div class="ibm-badge">
+              <span class="ibm-logo-pill">IBM</span>
+              <span style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary);">Authorized Credential</span>
+            </div>
+            <div class="cert-status-badge">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              <span>Verified Certificate</span>
+            </div>
+          </div>
+
+          <h3 class="cert-main-title">Introduction to Mobile App Development</h3>
+          <div class="cert-org">Issued by IBM on Coursera</div>
+
+          <p class="cert-description">
+            Comprehensive curriculum covering the foundational and advanced components of the mobile app ecosystem: front-end UI design, back-end architecture, mobile data management, hosting, and operating system platforms (iOS & Android). Covers development in <strong>Flutter</strong>, React Native, Swift, testing emulators, and industry engineering standards.
+          </p>
+
+          <div class="cert-competencies">
+            <div class="competencies-title">Key Validated Competencies</div>
+            <div class="competencies-tags">
+              <span class="comp-tag">Mobile App Architecture</span>
+              <span class="comp-tag">Flutter & Cross-Platform</span>
+              <span class="comp-tag">Android Studio & Xcode Tooling</span>
+              <span class="comp-tag">Application Frameworks</span>
+              <span class="comp-tag">Software Testing & Emulation</span>
+              <span class="comp-tag">REST & Data Integration</span>
+            </div>
+          </div>
+
+          <div class="cert-footer-row">
+            <div class="cert-verify-info">
+              <div>Verification Code: <strong>STTPPROG8U4X</strong></div>
+              <div>Authorized by: IBM Skills Network</div>
+            </div>
+            <a href="https://coursera.org/verify/STTPPROG8U4X" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="verifyIbmBtn">
+              <span>Verify on Coursera</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Secondary Certificate Box -->
+        <div class="secondary-cert-box reveal-on-scroll">
+          <div class="secondary-cert-card">
+            <div class="secondary-cert-header">
+              <div class="secondary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div>
+                <span class="project-badge-tag" style="position: static;">SkillUp Verified</span>
+              </div>
+            </div>
+            <h4>Get Started with Android App Development</h4>
+            <p>Verification of hands-on Android engineering, layout lifecycles, and component development.</p>
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px;">
+              Verify ID: <strong>3WYY7KE34PQY</strong>
+            </div>
+            <a href="https://coursera.org/verify/3WYY7KE34PQY" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm" style="width: 100%;">
+              <span>Verify Android Credential</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </div>
+
+          <!-- Recruiter Confidence Card -->
+          <div class="recruiter-note-card">
+            <h5>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              Recruiter Note
+            </h5>
+            <p>
+              Both certificates are public, verified credentials issued through Coursera. Click the verification links above to view official authenticity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <div class="section-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          Get In Touch
+        </div>
+        <h2 class="section-title">Let's Build Something <span class="gradient-text">Exceptional</span></h2>
+        <p class="section-subtitle">I'm currently available for full-time opportunities, engineering contracts, and Flutter consultancy.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Left Column: Direct Contact Details -->
+        <div class="contact-info-col reveal-on-scroll">
+          <!-- Phone Card -->
+          <div class="contact-card">
+            <div class="contact-card-left">
+              <div class="contact-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div class="contact-meta">
+                <span>Phone / WhatsApp</span>
+                <strong id="phoneValue">03110345430</strong>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <a href="tel:03110345430" class="copy-btn" title="Call directly">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"></path><path d="M10 14L21 3"></path></svg>
+              </a>
+              <button class="copy-btn copy-action-btn" data-copy="03110345430" title="Copy phone number" aria-label="Copy phone number">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Email Card -->
+          <div class="contact-card">
+            <div class="contact-card-left">
+              <div class="contact-icon-wrap" style="background: rgba(99, 102, 241, 0.1); color: var(--violet-primary);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div class="contact-meta">
+                <span>Email Address</span>
+                <strong id="emailValue">owaisp31@gmail.com</strong>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <a href="mailto:owaisp31@gmail.com" class="copy-btn" title="Compose Email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"></path><path d="M10 14L21 3"></path></svg>
+              </a>
+              <button class="copy-btn copy-action-btn" data-copy="owaisp31@gmail.com" title="Copy email address" aria-label="Copy email address">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- LinkedIn Card -->
+          <div class="contact-card">
+            <div class="contact-card-left">
+              <div class="contact-icon-wrap" style="background: rgba(14, 118, 168, 0.15); color: #0077b5;">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              </div>
+              <div class="contact-meta">
+                <span>LinkedIn Network</span>
+                <strong>Owais Khan</strong>
+              </div>
+            </div>
+            <a href="https://www.linkedin.com/in/owais-khan-576192264/" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm" id="contactLinkedinBtn">
+              <span>Connect</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </div>
+
+          <!-- WhatsApp Direct -->
+          <div class="contact-card">
+            <div class="contact-card-left">
+              <div class="contact-icon-wrap" style="background: rgba(37, 211, 102, 0.15); color: #25d366;">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.507 14.307l-.009.075c-.338.995-1.637 1.847-2.28 1.936-.643.089-1.488.13-4.402-1.077-3.526-1.46-5.803-5.048-5.979-5.284-.176-.237-1.434-1.91-1.434-3.645 0-1.734.908-2.588 1.23-2.94.323-.353.705-.441.94-.441.235 0 .47.003.676.012.217.01.508-.082.795.608.294.706 1.002 2.443 1.09 2.62.088.176.147.382.029.617-.117.235-.176.382-.353.588-.176.206-.37.46-.528.618-.176.176-.36.368-.155.72.206.353.914 1.507 1.962 2.442 1.348 1.202 2.484 1.574 2.837 1.75.353.176.558.147.764-.088.206-.235.882-1.03 1.117-1.382.235-.353.47-.294.794-.176.323.118 2.057.97 2.41 1.147.353.176.588.265.676.412.088.147.088.852-.25 1.847zm-5.507-12.307c-5.522 0-10 4.477-10 10 0 1.764.458 3.425 1.258 4.871l-1.258 4.729 4.846-1.272c1.405.767 3.013 1.201 4.722 1.201 5.522 0 10-4.478 10-10 0-5.523-4.478-10-10-10z"/>
+                </svg>
+              </div>
+              <div class="contact-meta">
+                <span>Instant Message</span>
+                <strong>WhatsApp Chat</strong>
+              </div>
+            </div>
+            <a href="https://wa.me/923110345430?text=Hi%20Owais,%20I%20viewed%20your%20Software%20Engineer%20portfolio!" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm" id="whatsappBtn" style="color: #25d366; border-color: rgba(37, 211, 102, 0.3);">
+              <span>Chat</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Form -->
+        <div class="contact-form-card reveal-on-scroll">
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="formName" class="form-label">Your Name</label>
+                <input type="text" id="formName" name="name" class="form-input" placeholder="e.g. Sarah Connor" required>
+              </div>
+              <div class="form-group">
+                <label for="formEmail" class="form-label">Your Email</label>
+                <input type="email" id="formEmail" name="email" class="form-input" placeholder="sarah@company.com" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="formSubject" class="form-label">Subject</label>
+              <input type="text" id="formSubject" name="subject" class="form-input" placeholder="Full-time Role / Flutter Project" required>
+            </div>
+
+            <div class="form-group">
+              <label for="formMessage" class="form-label">Message</label>
+              <textarea id="formMessage" name="message" class="form-textarea" placeholder="Hi Owais, I reviewed your profile and would love to discuss an engineering opportunity..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="formSubmitBtn" style="width: 100%;">
+              <span>Send Message</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      <div id="modalBody">
+        <!-- Content injected dynamically via script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTopBtn" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand-logo">
+          <div class="brand-badge">OK</div>
+          <div class="brand-name">Owais<span>.dev</span></div>
+        </div>
+
+        <ul class="footer-nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certification">IBM Certified</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div style="display: flex; gap: 10px;">
+          <a href="https://www.linkedin.com/in/owais-khan-576192264/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a href="mailto:owaisp31@gmail.com" class="social-btn" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; <span id="currentYear">2026</span> <strong>Owais Khan</strong>. All rights reserved. Crafted with Vanilla HTML, CSS & JavaScript.
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-dim);">
+          Flutter &bull; Node.js &bull; MongoDB &bull; IBM Certified
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
