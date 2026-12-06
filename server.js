@@ -8,8 +8,17 @@ const crypto = require('crypto');
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 3000);
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || crypto.randomBytes(24).toString('hex');
+const SUPABASE_URL = process.env.SUPABASE_URL ? process.env.SUPABASE_URL.replace(/\/+$/, '') : '';
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const DATA_DIR = path.join(ROOT, 'data');
 const DB_FILE = path.join(DATA_DIR, 'messages.json');
+
+if (Boolean(SUPABASE_URL) !== Boolean(SUPABASE_SERVICE_ROLE_KEY)) {
+  throw new Error('Set both SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.');
+}
+if (process.env.NODE_ENV === 'production' && !SUPABASE_URL) {
+  throw new Error('Supabase configuration is required in production.');
+}
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 if (!fs.existsSync(DB_FILE)) fs.writeFileSync(DB_FILE, '[]');
@@ -38,6 +47,85 @@ function readMessages() {
 
 function writeMessages(messages) {
   fs.writeFileSync(DB_FILE, JSON.stringify(messages, null, 2));
+}
+
+async function supabaseRequest(endpoint, options = {}) {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/${endpoint}`, {
+    ...options,
+    headers: {
+      apikey: SUPABASE_SERVICE_ROLE_KEY,
+      Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    }
+  });
+  const body = await response.text();
+  if (!response.ok) {
+    throw new Error(`Supabase request failed (${response.status}): ${body.slice(0, 300)}`);
+  }
+  return body ? JSON.parse(body) : null;
+}
+
+async function listMessages() {
+  if (!SUPABASE_URL) return readMessages();
+  const rows = await supabaseRequest('messages?select=*&order=created_at.desc');
+  return rows.map(row => ({
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    subject: row.subject,
+    message: row.message,
+    read: row.read,
+    createdAt: row.created_at
+  }));
+}
+
+async function insertMessage(entry) {
+  if (!SUPABASE_URL) {
+    const messages = readMessages();
+    messages.unshift(entry);
+    writeMessages(messages);
+    return;
+  }
+  await supabaseRequest('messages', {
+    method: 'POST',
+    headers: { Prefer: 'return=minimal' },
+    body: JSON.stringify({
+      id: entry.id,
+      name: entry.name,
+      email: entry.email,
+      subject: entry.subject,
+      message: entry.message,
+      read: entry.read,
+      created_at: entry.createdAt
+    })
+  });
+}
+
+async function setMessageRead(id, read) {
+  if (!SUPABASE_URL) {
+    const messages = readMessages();
+    const entry = messages.find(item => item.id === id);
+    if (!entry) return null;
+    entry.read = read;
+    writeMessages(messages);
+    return entry;
+  }
+  const rows = await supabaseRequest(`messages?id=eq.${encodeURIComponent(id)}&select=*`, {
+    method: 'PATCH',
+    headers: { Prefer: 'return=representation' },
+    body: JSON.stringify({ read })
+  });
+  if (!rows.length) return null;
+  return {
+    id: rows[0].id,
+    name: rows[0].name,
+    email: rows[0].email,
+    subject: rows[0].subject,
+    message: rows[0].message,
+    read: rows[0].read,
+    createdAt: rows[0].created_at
+  };
 }
 
 function sendJson(response, status, payload) {
@@ -88,6 +176,11 @@ function authorized(request) {
 const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, 'http://localhost');
 
+  if (request.method === 'GET' && url.pathname === '/health') {
+    sendJson(response, 200, { status: 'ok' });
+    return;
+  }
+
   if (request.method === 'POST' && url.pathname === '/api/messages') {
     try {
       const body = await readBody(request);
@@ -106,7 +199,6 @@ const server = http.createServer(async (request, response) => {
         return;
       }
 
-      const messages = readMessages();
       const entry = {
         id: Date.now().toString(36),
         name: name.slice(0, 100),
@@ -116,12 +208,15 @@ const server = http.createServer(async (request, response) => {
         read: false,
         createdAt: new Date().toISOString()
       };
-      messages.unshift(entry);
-      writeMessages(messages);
+      await insertMessage(entry);
       showWindowsNotification(entry.name, entry.subject);
       sendJson(response, 201, { success: true, id: entry.id });
     } catch (error) {
-      sendJson(response, 400, { error: error.message || 'Could not save message.' });
+      console.error('Could not save contact message:', error);
+      const status = error instanceof SyntaxError ? 400 : error.message === 'Request too large' ? 413 : 500;
+      sendJson(response, status, {
+        error: status === 400 ? 'Invalid message data.' : 'Could not save your message. Please try again later.'
+      });
     }
     return;
   }
@@ -132,24 +227,27 @@ const server = http.createServer(async (request, response) => {
       return;
     }
     if (request.method === 'GET') {
-      sendJson(response, 200, readMessages());
+      try {
+        sendJson(response, 200, await listMessages());
+      } catch (error) {
+        console.error('Could not load contact messages:', error);
+        sendJson(response, 500, { error: 'Could not load messages.' });
+      }
       return;
     }
     if (request.method === 'PATCH') {
       try {
         const body = await readBody(request);
         const data = JSON.parse(body || '{}');
-        const messages = readMessages();
-        const entry = messages.find(item => item.id === data.id);
+        const entry = await setMessageRead(String(data.id || ''), Boolean(data.read));
         if (!entry) {
           sendJson(response, 404, { error: 'Message not found.' });
           return;
         }
-        entry.read = Boolean(data.read);
-        writeMessages(messages);
         sendJson(response, 200, entry);
       } catch (error) {
-        sendJson(response, 400, { error: error.message });
+        console.error('Could not update contact message:', error);
+        sendJson(response, 500, { error: 'Could not update message.' });
       }
       return;
     }
@@ -178,4 +276,5 @@ const server = http.createServer(async (request, response) => {
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`Portfolio running at http://localhost:${PORT}`);
   console.log(`Admin dashboard: http://localhost:${PORT}/admin.html?token=${ADMIN_TOKEN}`);
+  console.log(SUPABASE_URL ? 'Contact messages are stored in Supabase.' : 'Contact messages are stored in the local data file.');
 });
