@@ -1,0 +1,17 @@
+{
+  "name": "Muhammad Owais Khan Portfolio",
+  "short_name": "Owais.dev",
+  "description": "Flutter, Frontend and Cross-Platform Developer Portfolio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070a12",
+  "theme_color": "#070a12",
+  "icons": [
+    {
+      "src": "/assets/profile.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

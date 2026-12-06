@@ -267,7 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Clean Provider state management pattern separating business logic from presentation'
       ],
       tech: ['Flutter SDK', 'Dart', 'SQLite', 'Provider', 'FL Charts', 'PDF Generator', 'Path Provider'],
-      github: 'https://github.com/OwaisKhan',
+      github: 'https://github.com/OWAIS-KHAAN',
       demo: '#'
     },
     food: {
@@ -283,7 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Firebase Firestore integration for instant order synchronization and push alerts'
       ],
       tech: ['Flutter SDK', 'Dart', 'Google Maps API', 'Firebase Firestore', 'Firebase Auth', 'REST APIs', 'Shared Preferences'],
-      github: 'https://github.com/OwaisKhan',
+      github: 'https://github.com/OWAIS-KHAAN',
       demo: '#'
     },
     web: {
@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Modern, dark aesthetic UI with glassmorphism cards and full responsiveness on any device'
       ],
       tech: ['HTML5 & CSS3', 'JavaScript (ES6+)', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'REST APIs'],
-      github: 'https://github.com/OwaisKhan',
+      github: 'https://github.com/OWAIS-KHAAN',
       demo: '#'
     }
   };
@@ -423,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Simulated sending state
+      // Send directly to the portfolio database
       const originalBtnText = formSubmitBtn.innerHTML;
       formSubmitBtn.disabled = true;
       formSubmitBtn.innerHTML = `
@@ -434,19 +434,28 @@ document.addEventListener('DOMContentLoaded', () => {
         <span>Sending Message...</span>
       `;
 
-      setTimeout(() => {
-        formSubmitBtn.disabled = false;
-        formSubmitBtn.innerHTML = `
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span>Message Sent!</span>
-        `;
-        showToast(`Thank you, ${name}! Your message has been sent successfully.`);
-        contactForm.reset();
-
-        setTimeout(() => {
+      fetch('/api/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message })
+      })
+        .then(async response => {
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Could not send your message.');
+          formSubmitBtn.disabled = false;
+          formSubmitBtn.innerHTML = `
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Message Sent!</span>
+          `;
+          showToast(`Thank you, ${name}! Your message has been delivered.`);
+          contactForm.reset();
+          setTimeout(() => { formSubmitBtn.innerHTML = originalBtnText; }, 3500);
+        })
+        .catch(error => {
+          formSubmitBtn.disabled = false;
           formSubmitBtn.innerHTML = originalBtnText;
-        }, 3500);
-      }, 1000);
+          showToast(error.message || 'Unable to send message. Please try WhatsApp.');
+        });
     });
   }
 
@@ -494,5 +503,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearElement = document.getElementById('currentYear');
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
+  }
+
+  // PWA installation support
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
   }
 });
